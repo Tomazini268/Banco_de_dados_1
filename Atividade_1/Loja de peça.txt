@@ -1,0 +1,150 @@
+Loja de peça
+
+create table ClienteFisico(
+      IdClienteFisico INT AUTO_INCREMENT PRIMARY KEY,
+      Nome VARCHAR(50),
+      apelido VARCHAR(20),
+      sexo VARCHAR(40),
+      CPF INT,
+      RG INT,
+      DataNascimento INT
+);
+===============================================================
+
+create table ClienteJuridico(
+      IdClienteJuridico INT AUTO_INCREMENT PRIMARY KEY,
+      RazaoSocial VARCHAR(60),
+      NomeFantasia VARCHAR(20),
+      CNPJ INT,
+      IE INT,
+      IM INT
+);
+
+===============================================================
+
+create table Fornecedor(
+      IdPessoaJuridica INT AUTO_INCREMENT PRIMARY KEY,
+      RazaoSocial VARCHAR(60),
+      NomeFantasia VARCHAR(20),
+      CNPJ INT,
+      IE INT,
+      IM INT
+);
+
+===============================================================
+
+create table Usuario(
+      IdUsuario INT AUTO_INCREMENT PRIMARY KEY,
+      Nome VARCHAR(50),
+      Apelido VARCHAR(20),
+      Sexo VARCHAR(40),
+      CPF INT,
+      RG INT,
+      DataNascimento INT,
+      Login VARCHAR (40),
+      Senha CHAR(8),
+      Cargo VARCHAR(25),
+      NivelAcesso INT
+);
+
+=================================================================
+
+create table Cliente(
+      IdCliente INT AUTO_INCREMENT PRIMARY KEY,
+      IdF INT,
+      IdJ INT,
+      FOREIGN KEY (IdF) REFERENCES ClienteFisico(IdClienteFisico),
+      FOREIGN KEY (IdJ) REFERENCES ClienteJuridico(IdClienteJuridico)
+);
+
+==================================================================
+create table Pessoa(
+      IdPessoa INT AUTO_INCREMENT PRIMARY KEY,
+      IdF INT,
+      IdU INT,
+      IdC INT,
+      Endereco VARCHAR(40),
+      Email VARCHAR(30),
+      Telefone CHAR(14),
+      Habilitado VARCHAR(3),
+      Observações VARCHAR(40),
+      DataCadastro INT,
+      FOREIGN KEY (IdF) REFERENCES Cliente(IdCliente),
+      FOREIGN KEY (IdU) REFERENCES Fornecedor(IdPessoaJuridica),
+      FOREIGN KEY (IdC) REFERENCES Usuario(IdUsuario)
+);
+
+===================================================================
+
+create table Venda(
+      IdVenda INT AUTO_INCREMENT PRIMARY KEY,
+      IdCO INT,
+      IdRE INT,
+      DataVenda INT,
+      PrecoVenda CHAR(14),
+      Desconto CHAR(2),
+      PrecoTotal CHAR(6)
+      FOREIGN KEY (IdCO) REFERENCES Cliente(IdCliente),
+      FOREIGN KEY (IdRE) REFERENCES Usuario(IdUsuario)
+);
+
+===================================================================
+
+create table Peca(
+      IdPeca INT AUTO_INCREMENT PRIMARY KEY,
+      Descrição VARCHAR(80),
+      UnidadeMedia VARCHAR(14),
+      Grupo VARCHAR(45),
+      SubGrupo VARCHAR(30)
+);
+
+=====================================================================
+
+create table ItensComprados(
+      IdItensComprados INT AUTO_INCREMENT PRIMARY KEY,
+      IdCPl INT,
+      PrecoCompra CHAR(20),
+      qtd INT,
+      FOREIGN KEY (IdCPl) REFERENCES Peca(IdPeca)
+);
+
+===================================================================
+
+create table Compra(
+      IdCompra INT AUTO_INCREMENT PRIMARY KEY,
+      IdRU INT,
+      IdCF INT,
+      IdPI INT,
+      DataVenda INT,
+      PrecoTotal CHAR(6),
+      FOREIGN KEY (IdRU) REFERENCES Usuario(IdUsuario),
+      FOREIGN KEY (IdCF) REFERENCES Pessoa(IdPessoa),
+      FOREIGN KEY (IdPI) REFERENCES ItensComprados(IdItensComprados)  
+);
+
+====================================================================
+
+create table ItensVendidos(
+      IdItensVendidos INT AUTO_INCREMENT PRIMARY KEY,
+      IdPV INT,
+      IdCPo INT,
+      PrecoVenda INT,
+      qtd CHAR(6),
+      FOREIGN KEY (IdPV) REFERENCES Venda(IdVenda),
+      FOREIGN KEY (IdCPo) REFERENCES Peca(IdPeca)  
+);
+
+====================================================================
+
+create table Estoque(
+      IdItensVendidos INT AUTO_INCREMENT PRIMARY KEY,
+      IdRI INT,
+      IdPAa INT,
+      IdAI INT,
+      QtdMovimento CHAR(6),
+      TipoMovimento INT,
+      Saldo INT,
+      FOREIGN KEY (IdRI) REFERENCES ItensVendidos(IdItensVendidos),
+      FOREIGN KEY (IdPAa) REFERENCES Peca(IdPeca),
+      FOREIGN KEY (IdAI) REFERENCES ItensComprados(IdItensComprados)  
+);

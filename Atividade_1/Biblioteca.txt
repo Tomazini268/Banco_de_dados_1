@@ -1,0 +1,78 @@
+Biblioteca
+
+create table pessoa_fisica(
+CPF int auto_increment primary key,
+RG int
+);
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+create table pessoa_juridica(
+CNPJ int auto_increment primary key,
+IE int
+);
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+create table Cliente(
+Cod_cliente int auto_increment primary key,
+Cod_pessoa_fisica int,
+Cod_pessoa_juridica int,
+Email varchar(30),
+Telefone char(14),
+Endereço varchar(80),
+Nome varchar(30),
+foreign key (Cod_pessoa_fisica) references pessoa_fisica(CPF),
+foreign key (Cod_pessoa_juridica) references pessoa_juridica(CNPJ)
+);
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+create table editora( 
+Cod_editora int auto_increment primary key,
+Contato int,
+Email varchar(30),
+Valor int,
+Telefone_editora char(14)
+);
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+create table estoque(
+Cod_estoque int auto_increment primary key
+Cod_editora INT,
+qnt_estoque int,
+foreign key (Cod_editora) references editora(Cod_editora
+);
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+create table livros(
+titulo varchar(30),
+Categoria varchar(15),
+ISBN int auto_increment primary key,
+Cod_editora int,
+Cod_estoque int,
+ano char(4),
+Valor char(6),
+editora varchar(50),
+Autor varchar(50),
+foreign key (Cod_editora) references editora(Cod_editora),
+foreign key (Cod_estoque) references estoque(Cod_estoque)
+);
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+create table pedido(
+Cod_pedido int auto_increment primary key,
+Cod_cliente int,
+Cod_livro int,
+Data char(10),
+Valor int,
+foreign key (Cod_cliente) references cliente(Cod_cliente),
+foreign key (Cod_livro) references livros(ISBN)
+);
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
